@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kookies – Small-batch cookies, baked daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2342d8; --butter:#ffe98a; --ink:#14143a;
+  --panel:#f1eeff; --card:#ffffff; --text:#14143a; --muted:#505078;
+  --display:"Bagel Fat One","Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --blue:#16257f; --panel:#101226; --card:#1b1e3a; --text:#eceaff; --muted:#a9a8cf; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{--blue:#16257f; --panel:#101226; --card:#1b1e3a; --text:#eceaff; --muted:#a9a8cf; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--panel);color:var(--text);font:400 1.05rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+
+/* hero */
+.hero{background:var(--blue);color:var(--butter);overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-weight:700}
+nav a{text-decoration:none;margin-left:1.5rem}
+nav a:hover{text-decoration:underline}
+.logo{font:1.6rem var(--display);margin:0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:2rem 0 4.5rem}
+h1{font:clamp(3.6rem,13vw,8.5rem)/.9 var(--display);margin:0 0 1.25rem;letter-spacing:-.01em}
+.hero p{font-size:1.25rem;max-width:30ch;margin:0 0 1.75rem;color:#fff}
+.btn{display:inline-block;background:var(--butter);color:var(--ink);font:700 1.05rem var(--body);padding:.9rem 1.6rem;border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff}
+
+/* cookies drawn in CSS */
+.cookie{--c:#c98a4b;--chip:#4a2a14;aspect-ratio:1;border-radius:50%;background:
+  radial-gradient(circle at 28% 30%,var(--chip) 0 7%,transparent 7.5%),
+  radial-gradient(circle at 62% 24%,var(--chip) 0 6%,transparent 6.5%),
+  radial-gradient(circle at 74% 56%,var(--chip) 0 7.5%,transparent 8%),
+  radial-gradient(circle at 40% 66%,var(--chip) 0 6.5%,transparent 7%),
+  radial-gradient(circle at 24% 78%,var(--chip) 0 5%,transparent 5.5%),
+  radial-gradient(circle at 56% 86%,var(--chip) 0 5%,transparent 5.5%),
+  radial-gradient(circle at 50% 50%,var(--c) 0 70%,color-mix(in srgb,var(--c) 80%,#000) 100%)}
+.big{width:min(100%,380px);justify-self:center;transform:rotate(-8deg);
+  -webkit-mask:radial-gradient(circle at 88% 20%,transparent 0 21%,#000 21.5%);mask:radial-gradient(circle at 88% 20%,transparent 0 21%,#000 21.5%)}
+
+/* menu */
+section{padding:4.5rem 0}
+h2{font:clamp(2rem,6vw,3.2rem)/1 var(--display);margin:0 0 .5rem}
+.lead{color:var(--muted);margin:0 0 2.5rem;max-width:48ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.item{background:var(--card);border-radius:28px;padding:1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.item .cookie{width:96px;margin-bottom:.4rem}
+.item h3{font:1.35rem var(--display);margin:0}
+.item p{margin:0;color:var(--muted);font-size:.98rem}
+.price{margin-top:auto;font-weight:700;padding-top:.5rem}
+
+/* story */
+.story{background:var(--butter);color:var(--ink)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.story p{margin:0 0 1rem;max-width:44ch}
+.story h2{color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .story h2{color:#16257f}}
+
+/* order */
+form{display:grid;gap:1rem;max-width:520px}
+label{display:grid;gap:.35rem;font-weight:700}
+input,select{font:inherit;padding:.8rem 1rem;border-radius:14px;border:2px solid var(--muted);background:var(--card);color:var(--text)}
+.ok{background:var(--blue);color:var(--butter);padding:1.25rem 1.5rem;border-radius:20px;max-width:520px;margin-top:1rem;font-weight:700}
+.ok[hidden]{display:none}
+footer{background:var(--ink);color:#ddd;padding:2.5rem 0;font-size:.95rem}
+footer .logo{color:var(--butter);margin-bottom:.5rem}
+
+@media (max-width:760px){
+  .hero-grid,.story .wrap{grid-template-columns:1fr}
+  .big{width:min(70%,300px);order:-1}
+  nav a:not(.keep){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <p class="logo">Kookies</p>
+      <div><a href="#menu">Menu</a><a href="#story">Our story</a><a class="keep" href="#order">Order</a></div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1>Kookies</h1>
+        <p>Small-batch cookies, baked every morning and gone by evening.</p>
+        <a class="btn" href="#order">Order a box</a>
+      </div>
+      <div class="cookie big" role="img" aria-label="A chocolate chip cookie with a bite taken out"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="menu">
+  <div class="wrap">
+    <h2>Today’s batch</h2>
+    <p class="lead">Six cookies, all baked in-house. Each one is big enough to share, but you won’t.</p>
+    <div class="grid">
+      <article class="item"><div class="cookie" style="--c:#d49a58;--chip:#3b2010"></div><h3>Classic Chunk</h3><p>Brown butter dough with dark chocolate chunks and flaky salt.</p><span class="price">$3.50</span></article>
+      <article class="item"><div class="cookie" style="--c:#7a3b22;--chip:#f4e3c8"></div><h3>Double Cocoa</h3><p>Fudgy cocoa dough packed with white chocolate chips.</p><span class="price">$3.75</span></article>
+      <article class="item"><div class="cookie" style="--c:#e6c27a;--chip:#c2521f"></div><h3>Snickerdoodle</h3><p>Soft and chewy, rolled in cinnamon sugar.</p><span class="price">$3.25</span></article>
+      <article class="item"><div class="cookie" style="--c:#c9925a;--chip:#7d4a28"></div><h3>Peanut Butter Crunch</h3><p>Salty peanut butter dough with roasted peanut pieces.</p><span class="price">$3.50</span></article>
+      <article class="item"><div class="cookie" style="--c:#d8a96a;--chip:#7b5bd6"></div><h3>Confetti Pop</h3><p>Vanilla sugar cookie with rainbow sprinkles baked in.</p><span class="price">$3.50</span></article>
+      <article class="item"><div class="cookie" style="--c:#c88d4e;--chip:#5a6b2a"></div><h3>Pistachio Oat</h3><p>Oats, pistachios and a little orange zest. The grown-up one.</p><span class="price">$4.00</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="story">
+  <div class="wrap">
+    <h2>Baked at 5 a.m., sold until we run out</h2>
+    <div>
+      <p>Kookies started with one oven, one recipe and a lot of burnt trays. We kept going until the edges were crisp and the middles stayed soft.</p>
+      <p>Everything is mixed in small batches with real butter, good chocolate and no preservatives. When a tray is empty, we are done for the day.</p>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2>Order a box</h2>
+    <p class="lead">Pick a flavor and how many. We’ll have it ready for pickup the same day.</p>
+    <form id="f">
+      <label>Your name<input id="n" required autocomplete="name"></label>
+      <label>Flavor
+        <select id="fl">
+          <option>Classic Chunk</option><option>Double Cocoa</option><option>Snickerdoodle</option>
+          <option>Peanut Butter Crunch</option><option>Confetti Pop</option><option>Pistachio Oat</option>
+        </select>
+      </label>
+      <label>How many<input id="q" type="number" min="1" max="48" value="6" required></label>
+      <button class="btn" type="submit" style="background:var(--blue);color:var(--butter)">Place order</button>
+    </form>
+    <div class="ok" id="ok" hidden role="status"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="logo">Kookies</p>
+    <p>12 Sugar Lane · Open daily 8 a.m. until sold out<br>hello@kookies.example</p>
+    <p>This is a demo site for a fictional cookie shop.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim(),
+      q=document.getElementById('q').value,
+      fl=document.getElementById('fl').value,
+      ok=document.getElementById('ok');
+  ok.textContent='Thanks, '+n+'! Your '+q+' '+fl+' cookies will be ready for pickup today.';
+  ok.hidden=false;
+});
+</script>
+</body>
+</html>
